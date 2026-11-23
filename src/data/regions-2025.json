@@ -1,0 +1,159 @@
+{
+  "year": 2025,
+  "source": {
+    "name": "Komenda Główna Policji, Wypadki drogowe w Polsce w 2025 roku",
+    "url": "https://statystyka.policja.pl/download/20/473186/Wypadkidrogowew2025roku.pdf",
+    "pages": [
+      8,
+      12
+    ],
+    "populationReference": "GUS, stan na 30 czerwca 2025 r."
+  },
+  "notes": "Mazowieckie obejmuje tylko obszar poza właściwością KSP; KSP obejmuje Warszawę i podległe powiaty, nie jest osobnym województwem. Wszystkie wskaźniki 100k pochodzą bezpośrednio z raportu.",
+  "regions": [
+    {
+      "name": "Dolnośląskie",
+      "accidents": 1964,
+      "deaths": 121,
+      "injured": 2327,
+      "rateAccidents": 68.6,
+      "rateDeaths": 4.2,
+      "rateInjured": 81.3
+    },
+    {
+      "name": "Kujawsko-pomorskie",
+      "accidents": 799,
+      "deaths": 100,
+      "injured": 871,
+      "rateAccidents": 40.4,
+      "rateDeaths": 5.1,
+      "rateInjured": 44.0
+    },
+    {
+      "name": "Lubelskie",
+      "accidents": 816,
+      "deaths": 92,
+      "injured": 872,
+      "rateAccidents": 41.1,
+      "rateDeaths": 4.6,
+      "rateInjured": 43.9
+    },
+    {
+      "name": "Lubuskie",
+      "accidents": 433,
+      "deaths": 62,
+      "injured": 513,
+      "rateAccidents": 44.8,
+      "rateDeaths": 6.4,
+      "rateInjured": 53.1
+    },
+    {
+      "name": "Łódzkie",
+      "accidents": 2100,
+      "deaths": 131,
+      "injured": 2523,
+      "rateAccidents": 89.9,
+      "rateDeaths": 5.6,
+      "rateInjured": 108.0
+    },
+    {
+      "name": "Małopolskie",
+      "accidents": 2424,
+      "deaths": 91,
+      "injured": 2838,
+      "rateAccidents": 70.7,
+      "rateDeaths": 2.7,
+      "rateInjured": 82.8
+    },
+    {
+      "name": "Mazowieckie (bez KSP)",
+      "accidents": 1808,
+      "deaths": 186,
+      "injured": 2277,
+      "rateAccidents": 81.5,
+      "rateDeaths": 8.4,
+      "rateInjured": 102.7
+    },
+    {
+      "name": "Opolskie",
+      "accidents": 478,
+      "deaths": 61,
+      "injured": 589,
+      "rateAccidents": 51.6,
+      "rateDeaths": 6.6,
+      "rateInjured": 63.5
+    },
+    {
+      "name": "Podkarpackie",
+      "accidents": 956,
+      "deaths": 65,
+      "injured": 1150,
+      "rateAccidents": 46.5,
+      "rateDeaths": 3.2,
+      "rateInjured": 55.9
+    },
+    {
+      "name": "Podlaskie",
+      "accidents": 353,
+      "deaths": 51,
+      "injured": 382,
+      "rateAccidents": 31.3,
+      "rateDeaths": 4.5,
+      "rateInjured": 33.8
+    },
+    {
+      "name": "Pomorskie",
+      "accidents": 1523,
+      "deaths": 101,
+      "injured": 1800,
+      "rateAccidents": 64.6,
+      "rateDeaths": 4.3,
+      "rateInjured": 76.3
+    },
+    {
+      "name": "Śląskie",
+      "accidents": 1721,
+      "deaths": 116,
+      "injured": 2005,
+      "rateAccidents": 40.3,
+      "rateDeaths": 2.7,
+      "rateInjured": 46.9
+    },
+    {
+      "name": "Świętokrzyskie",
+      "accidents": 617,
+      "deaths": 66,
+      "injured": 752,
+      "rateAccidents": 53.5,
+      "rateDeaths": 5.7,
+      "rateInjured": 65.2
+    },
+    {
+      "name": "Warmińsko-mazurskie",
+      "accidents": 763,
+      "deaths": 91,
+      "injured": 917,
+      "rateAccidents": 56.8,
+      "rateDeaths": 6.8,
+      "rateInjured": 68.2
+    },
+    {
+      "name": "Wielkopolskie",
+      "accidents": 2257,
+      "deaths": 159,
+      "injured": 2593,
+      "rateAccidents": 65.0,
+      "rateDeaths": 4.6,
+      "rateInjured": 74.6
+    },
+    {
+      "name": "Zachodniopomorskie",
+      "accidents": 797,
+      "deaths": 81,
+      "injured": 878,
+      "rateAccidents": 49.3,
+      "rateDeaths": 5.0,
+      "rateInjured": 54.3
+    }
+  ]
+}

@@ -1,212 +1,98 @@
- Bezpieczna Gdynia
+# Bezpieczne Regiony 2.0 🚦
 
-Interaktywny dashboard statystyk wypadków drogowych w Gdyni
+Interaktywny dashboard bezpieczeństwa drogowego w **16 województwach Polski**, oparty na oficjalnym raporcie Komendy Głównej Policji za **2025 rok**.
 
-Bezpieczna Gdynia to projekt open source, którego celem jest przedstawienie publicznych danych o wypadkach drogowych w przejrzystej i interaktywnej formie.
+Projekt powstał jako rozwinięcie aplikacji „Bezpieczna Gdynia”. Obecna wersja skupia się na analizie województw, dlatego dawny panel kwartalnych danych miejskich nie jest już częścią interfejsu.
 
-Aplikacja umożliwia analizowanie liczby wypadków, osób rannych i ofiar śmiertelnych w poszczególnych latach i kwartałach.
+## Po co powstał projekt?
 
- Funkcjonalności
+Aplikacja pomaga mieszkańcom i osobom zainteresowanym bezpieczeństwem ruchu drogowego porównywać skalę zarejestrowanych wypadków oraz poznawać różnice między regionami. Jest narzędziem edukacyjnym opartym na danych historycznych. **Nie przewiduje ryzyka konkretnej podróży i nie wskazuje ulic, których należy unikać.**
 
-Wyświetlanie liczby wypadków drogowych.
+## Funkcje
 
-Prezentowanie liczby rannych i ofiar śmiertelnych.
+- **Przegląd:** wybór województwa; liczby wypadków, rannych i zabitych; porównanie z wartością ogólnopolską.
+- **Mapa Polski:** interaktywne granice 16 województw, kolory zależne od wskaźnika i panel szczegółów.
+- **Ranking:** sortowanie według sześciu miar oraz wyszukiwanie województwa.
+- **Porównania:** zestawienie dwóch województw i średniej krajowej.
+- **Wnioski:** najważniejsze informacje z raportu Policji, m.in. dotyczące pór roku, dni tygodnia i godzin.
+- **Dane i CSV:** tabela wszystkich województw oraz pobieranie zestawienia CSV.
+- **Zakładki:** przechodzenie między sekcjami bez długiego przewijania strony.
 
-Filtrowanie statystyk według roku.
+## Dane i ograniczenia
 
-Wizualizacja danych kwartalnych na wykresie.
+**Źródło:** [Komenda Główna Policji, *Wypadki drogowe w Polsce w 2025 roku*](https://statystyka.policja.pl/download/20/473186/Wypadkidrogowew2025roku.pdf), strony 8 i 12. Dane z policyjnej bazy SEWIK, a wskaźniki ludnościowe z raportu wykorzystują dane GUS według stanu na 30 czerwca 2025 r.
 
-Szczegółowa tabela wyników.
+- Zakres: **2025 rok**. W aktualnym wydaniu nie ma danych dla innych lat na poziomie województw.
+- Region „Mazowieckie (bez KSP)” **nie obejmuje Warszawy i podległych Komendzie Stołecznej Policji powiatów**. KSP jest wykazane osobno w raporcie, a w aplikacji nie stanowi siedemnastego województwa.
+- Łączna liczba zdarzeń z samych 16 pozycji wojewódzkich nie odpowiada całemu krajowi ze względu na wydzielenie obszaru KSP.
+- Wypadki na 100 tys. mieszkańców umożliwiają porównanie w przeliczeniu na ludność, ale nie uwzględniają m.in. natężenia ruchu i liczby przejechanych kilometrów.
+- Mapa używa zewnętrznego pliku GeoJSON z granicami województw. Należy sprawdzić jego pochodzenie i warunki wykorzystania przed publikacją.
 
-Informowanie o niepełnych danych dla wybranego roku.
+## Uruchomienie lokalne (Windows)
 
-Automatyczne pobieranie i przygotowywanie danych.
+Wymagania: Python 3 oraz przeglądarka internetowa. Pierwsze przygotowanie danych i pobranie granic może wymagać internetu.
 
-Uruchamianie lokalnego demo jedną komendą.
+```cmd
+ git clone https://github.com/vixx3n/bezpieczna-gdynia.git
+ cd bezpieczna-gdynia
+```
 
- Źródło danych
+**Uwaga:** do czasu opublikowania wersji 2.0 repozytorium GitHub zawiera starszą wersję. Poniższe kroki dotyczą lokalnego projektu po podmianie plików z pakietu aktualizacji.
 
-Dane pochodzą z publicznego portalu dane.gov.pl, ze zbioru dotyczącego liczby wypadków drogowych z ofiarami w Gdyni.
+Pliki `src/data/regions-2025.json` oraz `src/data/wojewodztwa.geojson` muszą znajdować się na swoich miejscach. Jeżeli pliku mapy brakuje, uruchom skrypt `scripts/download_map.py` dodany w poprzednim etapie:
 
-Wykorzystywane informacje obejmują:
+```cmd
+python scripts\download_map.py
+```
 
-Okres sprawozdawczy (rok i kwartał).
+Potem, w głównym katalogu projektu:
 
-Liczbę wypadków.
-
-Liczbę osób rannych.
-
-Liczbę osób zabitych.
-
-Łączną liczbę poszkodowanych.
-
-Dane są pobierane w formacie CSV i przekształcane do JSON.
-
-Ważne: statystyki dotyczą zarejestrowanych zdarzeń w określonych okresach. Aplikacja nie prognozuje przyszłych wypadków.
-
- Wykorzystane technologie
-
-Technologia
-
-Zastosowanie
-
-HTML5
-
-Struktura strony
-
-CSS3
-
-Wygląd i układ interfejsu
-
-JavaScript
-
-Obsługa danych, filtrowania i wykresu
-
-Python
-
-Pobieranie i przetwarzanie danych
-
-Git i GitHub
-
-Kontrola wersji
-
-GitHub Actions
-
-Automatyczne testowanie
-
-Ruff
-
-Kontrola jakości kodu
-
-unittest
-
-Testy automatyczne
-
-🚀 Uruchomienie aplikacji
-
-Wymagania
-
-Windows
-
-Python 3
-
-Połączenie z internetem podczas pierwszego pobierania danych
-
-Krok 1. Pobierz repozytorium
-
-git clone https://github.com/vixx3n/bezpieczna-gdynia.git
-cd bezpieczna-gdynia
-
-Krok 2. Uruchom demo
-
-W wierszu polecenia Windows (CMD) wykonaj:
-
+```cmd
 scripts\run_demo.cmd
+```
 
-Skrypt przygotuje potrzebne dane i uruchomi lokalny serwer HTTP.
+Otwórz `http://127.0.0.1:8000/`. Zatrzymanie lokalnego serwera: `Ctrl+C` w terminalu.
 
-Krok 3. Otwórz aplikację
+Jeśli obecny `run_demo.cmd` przygotowuje też dawne kwartalne dane Gdyni, jest to element starszej infrastruktury. Nowy interfejs odczytuje dane wojewódzkie z `src/data/regions-2025.json`.
 
-W przeglądarce przejdź pod adres:
+## Testy
 
-http://127.0.0.1:8000/
+Test danych województw:
 
-Aby zatrzymać serwer, naciśnij Ctrl+C w terminalu.
+```cmd
+python -m unittest discover -s tests -p "test_regions_data.py" -v
+```
 
-Demo działa lokalnie. Projekt nie wymaga publikowania aplikacji na zewnętrznym serwerze.
+Sprawdzenie składni JavaScript (jeżeli masz Node.js):
 
-📈 Przykładowa analiza
+```cmd
+node --check src\app.js
+node --check src\ui-enhancements.js
+```
 
-Według danych wykorzystanych w projekcie w 2025 roku odnotowano:
+Przed oddaniem sprawdź ręcznie wszystkie sześć zakładek, zmianę województwa, mapę, ranking, porównywarkę i eksport CSV. Automatyczny test danych nie zastępuje testowania w przeglądarce.
 
-Kwartał
+## Struktura istotnych plików
 
-Liczba wypadków
+```text
+src/
+  index.html                 # interfejs i zakładki
+  style.css                  # wygląd
+  app.js                     # logika i wykresy
+  ui-enhancements.js         # nawigacja i wyszukiwarka
+  data/
+    regions-2025.json       # statystyki województw
+    wojewodztwa.geojson     # granice na mapie
+scripts/
+  run_demo.cmd               # lokalne demo
+  download_map.py            # pobieranie granic
+tests/
+  test_regions_data.py       # kontrola jakości danych
+```
 
-Q1 (styczeń–marzec)
+## Rozwój i współpraca
 
-14
+Zgłoszenia i propozycje zmian: [GitHub Issues](https://github.com/vixx3n/bezpieczna-gdynia/issues). Zasady współpracy opisano w `CONTRIBUTING.md`, a zmiany w `CHANGELOG.md`.
 
-Q2 (kwiecień–czerwiec)
-
-27
-
-Q3 (lipiec–wrzesień)
-
-36
-
-Q4 (październik–grudzień)
-
-19
-
-Razem
-
-96
-
-Najwięcej wypadków w 2025 roku odnotowano w trzecim kwartale.
-
-🧪 Testowanie
-
-Projekt zawiera automatyczne testy sprawdzające przetwarzanie danych.
-
-Uruchomienie testów:
-
-python -m unittest discover -s tests -v
-
-Kontrola jakości kodu:
-
-python -m pip install ruff==0.17.5
-python -m ruff check scripts tests
-
-Repozytorium zawiera również workflow GitHub Actions uruchamiający testy i kontrolę jakości kodu przy zmianach w repozytorium.
-
-📂 Struktura projektu
-
-Bezpieczna-Gdynia/
-├── .github/                # Automatyzacja i szablony GitHub
-├── data/
-│   └── sample/             # Przykładowe dane
-├── docs/                   # Dokumentacja i raporty
-├── scripts/
-│   ├── prepare_data.py     # Przetwarzanie CSV do JSON
-│   └── run_demo.cmd        # Uruchomienie demo
-├── src/
-│   ├── index.html          # Strona aplikacji
-│   ├── style.css           # Style
-│   └── app.js              # Logika dashboardu
-├── tests/                  # Testy automatyczne
-├── README.md
-├── CHANGELOG.md
-├── CONTRIBUTING.md
-├── CODE_OF_CONDUCT.md
-└── LICENSE
-
-📚 Dokumentacja
-
-Dodatkowe materiały znajdują się w katalogu docs/:
-
-raport-koncowy.md zawiera podsumowanie realizacji projektu, wyniki testów i pomiary wydajności.
-
-lessons-learned.md opisuje zdobyte doświadczenia i wnioski.
-
-Historia zmian jest dostępna w pliku CHANGELOG.md.
-
-🤝 Współpraca
-
-Projekt jest publiczny i otwarty na propozycje zmian.
-
-Można zgłaszać błędy, proponować ulepszenia oraz przesyłać Pull Requesty.
-
-Szczegółowe zasady opisano w pliku CONTRIBUTING.md.
-
-📄 Licencja
-
-Projekt jest udostępniany na licencji MIT. Szczegóły znajdują się w pliku LICENSE.
-
-👨‍💻 Autor
-
-Jakub Woźniak
-
-Projekt edukacyjny z zakresu tworzenia oprogramowania open source, przetwarzania danych publicznych i tworzenia aplikacji internetowych.
-
-GitHub: vixx3n/bezpieczna-gdynia
+**Autor:** Jakub Woźniak  
+**Licencja kodu projektu:** MIT (plik `LICENSE`). Dane i granice administracyjne mogą podlegać osobnym warunkom udostępniania.

@@ -1,0 +1,12 @@
+BEZPIECZNE REGIONY 2.0 - FINALIZACJA LOKALNA
+
+1. Zrób kopię folderu projektu.
+2. Skopiuj README.md i CHANGELOG.md do głównego katalogu projektu.
+3. Skopiuj tests/test_regions_data.py do folderu tests.
+4. Jeśli masz już działający etap „regiony główne”, nie musisz podmieniać plików src. Są dołączone jako spójna wersja referencyjna.
+5. Upewnij się, że w src/data/ jest również wojewodztwa.geojson z etapu mapy (nie znajduje się w tej paczce).
+6. Uruchom: python -m unittest discover -s tests -p "test_regions_data.py" -v
+7. Uruchom scripts\\run_demo.cmd i sprawdź wszystkie zakładki.
+8. NIE WYKONUJ git push; prowadzący sprawdza starszą wersję GitHuba.
+
+Uwaga: wcześniejsze docs/raport-koncowy.md dotyczą wersji 1.0 i wymagają odrębnej aktualizacji przed ostateczną publikacją.

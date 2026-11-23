@@ -1,61 +1,93 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bezpieczna Gdynia</title>
-  <link rel="stylesheet" href="style.css?v=2">
-</head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Statystyki wypadków drogowych w 16 województwach Polski za 2025 rok na podstawie raportu Policji." name="description"/>
+<title>Bezpieczne Miasta | Statystyki drogowe</title>
+<link href="style.css?v=15" rel="stylesheet"/>
+<script defer="" src="app.js?v=15"></script>
+<script defer="" src="ui-enhancements.js?v=15"></script></head>
 <body>
-  <main>
-    <header>
-      <p class="eyebrow">Dane publiczne • Gdynia</p>
-      <h1>Bezpieczna Gdynia</h1>
-      <p>Kwartalne statystyki wypadków drogowych z ofiarami w Gdyni.</p>
-    </header>
-
-    <section aria-labelledby="stats-title">
-      <h2 id="stats-title">Statystyki</h2>
-      <label for="year-filter">Wybierz rok</label>
-<select id="year-filter" disabled>
-  <option value="all">Wszystkie lata</option>
+<main>
+<header class="hero">
+<p class="eyebrow">DANE PUBLICZNE · BEZPIECZEŃSTWO DROGOWE</p>
+<h1>Bezpieczne Regiony <span class="version">2.0</span></h1>
+<p>Porównuj dane o wypadkach drogowych w 16 województwach na podstawie raportu Policji za 2025 rok.</p>
+</header><nav aria-label="Widoki dashboardu" class="view-tabs" role="tablist"><button aria-controls="view-overview" aria-selected="true" class="view-tab" data-view="overview" id="tab-overview" role="tab" tabindex="0" type="button">Przegląd</button><button aria-controls="view-map" aria-selected="false" class="view-tab" data-view="map" id="tab-map" role="tab" tabindex="-1" type="button">Mapa Polski</button><button aria-controls="view-ranking" aria-selected="false" class="view-tab" data-view="ranking" id="tab-ranking" role="tab" tabindex="-1" type="button">Ranking</button><button aria-controls="view-compare" aria-selected="false" class="view-tab" data-view="compare" id="tab-compare" role="tab" tabindex="-1" type="button">Porównania</button><button aria-controls="view-insights" aria-selected="false" class="view-tab" data-view="insights" id="tab-insights" role="tab" tabindex="-1" type="button">Wnioski</button><button aria-controls="view-data" aria-selected="false" class="view-tab" data-view="data" id="tab-data" role="tab" tabindex="-1" type="button">Dane i CSV</button></nav><div aria-labelledby="tab-overview" class="view-panel" id="view-overview" role="tabpanel"><section aria-labelledby="filters-title" class="panel"><div class="section-heading"><h2 id="filters-title">Wybierz dane województwa</h2><span class="section-hint">Dane KGP · 2025</span></div>
+<p class="muted">Wybierz województwo i sposób prezentacji statystyk. Wskaźniki na 100 tys. mieszkańców pomagają porównywać regiony o różnej liczbie ludności.</p>
+<div class="filters filters-two">
+<div class="field"><label for="overview-region">Województwo</label><select disabled="" id="overview-region"><option>Wczytywanie…</option></select></div>
+<div class="field"><label for="overview-metric">Główny wskaźnik</label><select id="overview-metric"><option value="rateAccidents">Wypadki / 100 tys. mieszkańców</option><option value="rateInjured">Ranni / 100 tys. mieszkańców</option><option value="rateDeaths">Zabici / 100 tys. mieszkańców</option><option value="accidents">Liczba wypadków</option><option value="injured">Liczba rannych</option><option value="deaths">Liczba zabitych</option></select></div>
+</div><p class="muted" id="overview-status" role="status">Wczytywanie danych…</p></section>
+<section aria-labelledby="overview-stats-title"><div class="section-heading"><h2 id="overview-stats-title">Statystyki wybranego województwa</h2><span class="section-hint">Pełny rok 2025</span></div><div class="cards">
+<article class="card"><h3>Wypadki</h3><p id="overview-accidents">…</p></article><article class="card"><h3>Ranni</h3><p id="overview-injured">…</p></article><article class="card"><h3>Zabici</h3><p id="overview-deaths">…</p></article>
+</div></section>
+<section aria-labelledby="overview-analysis-title" class="panel"><h2 id="overview-analysis-title">Porównanie ze wskaźnikiem krajowym</h2><div class="comparison-result" id="overview-analysis" role="status">Wczytywanie analizy…</div><div class="region-compare-chart" id="overview-bars"></div>
+<p class="muted small">Dla Mazowieckiego źródło podaje dane bez obszaru KSP (Warszawa i podległe powiaty). Wskaźnik na mieszkańca jest przybliżeniem skali zjawiska, a nie ryzykiem pojedynczej podróży.</p>
+<button class="overview-map-link" id="overview-map-link" type="button">Zobacz region na mapie</button></section></div><div aria-labelledby="tab-map" class="view-panel" hidden="" id="view-map" role="tabpanel"><section aria-labelledby="map-title" class="panel region-map-panel">
+<div class="section-heading"><h2 id="map-title">Interaktywna mapa województw</h2><span class="section-hint">16 regionów · 2025</span></div>
+<p class="muted">Kliknij województwo na mapie, aby sprawdzić jego statystyki i zestawić je z danymi ogólnopolskimi.</p>
+<div class="map-controls"><div class="field"><label for="map-metric">Wskaźnik mapy</label><select id="map-metric"><option value="rateAccidents">Wypadki / 100 tys. mieszkańców</option><option value="rateInjured">Ranni / 100 tys. mieszkańców</option><option value="rateDeaths">Zabici / 100 tys. mieszkańców</option></select></div>
+<div class="map-legend"><span aria-hidden="true" class="legend-grad"></span><span>Niższa wartość</span><span>Wyższa wartość</span></div></div>
+<div aria-label="Mapa Polski z granicami województw" class="region-map" id="region-map" role="group"><p class="muted">Wczytywanie granic województw…</p></div>
+<div aria-live="polite" class="map-details" id="map-details" role="status">Wczytywanie mapy…</div>
+<p class="muted small">Mazowieckie w raporcie obejmuje wyłącznie obszar poza KSP. Kolor oznacza wielkość wybranego wskaźnika, nie ocenę bezpieczeństwa pojedynczego miejsca.</p>
+</section></div><div aria-labelledby="tab-ranking" class="view-panel" hidden="" id="view-ranking" role="tabpanel"><section aria-labelledby="regions-title" class="panel">
+<div class="section-heading"><h2 id="regions-title">Ranking województw · 2025</h2><span class="section-hint">Dane Komendy Głównej Policji</span></div>
+<p class="muted">Porównaj statystyki bezpieczeństwa drogowego w 16 województwach. Zmień wskaźnik i kolejność wyświetlania.</p>
+<div class="filters filters-two">
+<div class="field"><label for="region-metric">Wskaźnik</label>
+<select id="region-metric">
+<option value="rateAccidents">Wypadki / 100 tys. mieszkańców</option>
+<option value="rateInjured">Ranni / 100 tys. mieszkańców</option>
+<option value="rateDeaths">Zabici / 100 tys. mieszkańców</option>
+<option value="accidents">Liczba wypadków</option>
+<option value="injured">Liczba rannych</option>
+<option value="deaths">Liczba zabitych</option>
 </select>
-      <p id="data-status" role="status">Wczytywanie danych…</p>
-      <div class="cards">
-        <article class="card">
-          <h3>Wypadki</h3>
-          <p id="accidents">…</p>
-        </article>
-        <article class="card">
-          <h3>Ranni</h3>
-          <p id="injured">…</p>
-        </article>
-        <article class="card">
-          <h3>Zabici</h3>
-          <p id="deaths">…</p>
-        </article>
-      </div>
-    </section>
-    <section aria-labelledby="chart-title">
-  <h2 id="chart-title">Wypadki w poszczególnych kwartałach</h2>
-  <p id="chart-note"></p>
-  <ul id="accident-chart"></ul>
-</section>
-<section aria-labelledby="table-title">
-  <h2 id="table-title">Dane kwartalne</h2>
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Kwartał</th>
-        <th scope="col">Wypadki</th>
-        <th scope="col">Ranni</th>
-        <th scope="col">Zabici</th>
-      </tr>
-    </thead>
-    <tbody id="quarter-table"></tbody>
-  </table>
-</section>
-  </main>
-  <script src="app.js?v=3"></script>
+</div>
+<div class="field"><label for="region-sort">Kolejność</label>
+<select id="region-sort"><option value="desc">Od największej wartości</option><option value="asc">Od najmniejszej wartości</option></select>
+</div>
+</div>
+<div class="search-region field"><label for="region-search">Znajdź województwo</label><input autocomplete="off" id="region-search" placeholder="Np. pomorskie" type="search"/></div><p class="muted" id="region-status" role="status">Wczytywanie statystyk województw…</p>
+<div aria-label="Porównanie województw" class="region-chart" id="region-chart"></div>
+<p class="comparison-result" id="region-insight" role="status"></p>
+<p class="muted small"><strong>Uwaga:</strong> w raporcie województwo mazowieckie podano bez obszaru KSP (Warszawa i podległe powiaty). Wskaźniki pochodzą z tabel Policji, ich podstawą są dane ludności GUS z 30.06.2025. Statystyki historyczne nie są oceną bezpieczeństwa konkretnej ulicy ani prognozą.</p>
+<p class="muted small">Źródło: <a href="https://statystyka.policja.pl/download/20/473186/Wypadkidrogowew2025roku.pdf" rel="noopener noreferrer" target="_blank">Komenda Główna Policji, „Wypadki drogowe w Polsce w 2025 roku”, strony 8 i 12 (PDF)</a>.</p>
+</section></div><div aria-labelledby="tab-compare" class="view-panel" hidden="" id="view-compare" role="tabpanel"><section aria-labelledby="region-compare-title" class="panel">
+<div class="section-heading"><h2 id="region-compare-title">Porównaj dwa województwa · 2025</h2><span class="section-hint">Dane KGP · wspólny rok</span></div>
+<p class="muted">Wybierz regiony i wskaźnik. Zobacz różnicę oraz porównanie ze średnią dla całej Polski.</p>
+<div class="filters">
+<div class="field"><label for="region-compare-a">Województwo A</label><select disabled="" id="region-compare-a"></select></div>
+<div class="field"><label for="region-compare-b">Województwo B</label><select disabled="" id="region-compare-b"></select></div>
+<div class="field"><label for="region-compare-metric">Porównywany wskaźnik</label>
+<select id="region-compare-metric">
+<option value="rateAccidents">Wypadki / 100 tys. mieszkańców</option>
+<option value="rateInjured">Ranni / 100 tys. mieszkańców</option>
+<option value="rateDeaths">Zabici / 100 tys. mieszkańców</option>
+<option value="accidents">Liczba wypadków</option>
+<option value="injured">Liczba rannych</option>
+<option value="deaths">Liczba zabitych</option>
+</select>
+</div>
+</div>
+<p class="muted" id="region-compare-status" role="status">Wczytywanie danych…</p>
+<div aria-label="Zestawienie dwóch województw" class="region-compare-chart" id="region-compare-chart"></div>
+<div class="comparison-result" id="region-compare-summary" role="status"></div>
+<p class="muted small">Wskaźniki na 100 tys. mieszkańców pozwalają uwzględnić wielkość populacji. Średnia krajowa obejmuje całą Polskę, w tym obszar KSP, a pozycja „Mazowieckie (bez KSP)” tylko część województwa. Statystyki nie opisują ryzyka na konkretnej trasie.</p>
+</section></div><div aria-labelledby="tab-insights" class="view-panel" hidden="" id="view-insights" role="tabpanel"><section aria-labelledby="community-title" class="panel">
+<div class="section-heading"><h2 id="community-title">Co te dane mówią mieszkańcom?</h2><span class="section-hint">Wnioski z raportu Policji 2025</span></div>
+<div aria-live="polite" class="insight-grid" id="community-insights"><p class="muted">Wczytywanie danych…</p></div>
+<div class="note-source">Wnioski dotyczą historycznych statystyk, nie służą do wyznaczania bezpiecznych tras ani przewidywania ryzyka konkretnej podróży. Źródło: KGP, raport za 2025 r., strony 12, 14–17.</div>
+</section><section aria-labelledby="insights-title" class="panel">
+<h2 id="insights-title">Wnioski z danych</h2>
+<p class="insights" id="insights">Wczytywanie danych…</p>
+</section></div><div aria-labelledby="tab-data" class="view-panel" hidden="" id="view-data" role="tabpanel"><section aria-labelledby="table-title" class="panel"><div class="section-heading"><h2 id="table-title">Dane województw za 2025 rok</h2><button disabled="" id="export-button" type="button">Pobierz CSV</button></div><p class="muted">Dane wszystkich 16 jednostek wojewódzkich. Wybierz województwo w zakładce Przegląd, aby zobaczyć jego wyniki.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Województwo</th><th scope="col">Wypadki</th><th scope="col">Ranni</th><th scope="col">Zabici</th><th scope="col">Wypadki / 100 tys.</th></tr></thead><tbody id="regions-table"></tbody></table></div><p class="muted small">Mazowieckie bez obszaru KSP. Źródło: raport KGP za 2025 r., strony 8 i 12.</p></section></div>
+<footer>Źródło: <a href="https://statystyka.policja.pl/download/20/473186/Wypadkidrogowew2025roku.pdf" rel="noopener noreferrer" target="_blank">Komenda Główna Policji, raport za 2025 r. (PDF)</a> · Dane historyczne, nie prognozy bezpieczeństwa.</footer>
+</main>
 </body>
 </html>

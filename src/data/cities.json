@@ -1,0 +1,317 @@
+[
+  {
+    "city": "Gdynia",
+    "quarter": "2015Q1",
+    "accidents": 25,
+    "injured": 45,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2015Q2",
+    "accidents": 27,
+    "injured": 29,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2015Q3",
+    "accidents": 45,
+    "injured": 49,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2015Q4",
+    "accidents": 41,
+    "injured": 43,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2016Q1",
+    "accidents": 26,
+    "injured": 30,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2016Q2",
+    "accidents": 44,
+    "injured": 44,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2016Q3",
+    "accidents": 30,
+    "injured": 28,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2016Q4",
+    "accidents": 47,
+    "injured": 54,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2017Q1",
+    "accidents": 18,
+    "injured": 19,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2017Q2",
+    "accidents": 33,
+    "injured": 37,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2017Q3",
+    "accidents": 36,
+    "injured": 40,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2017Q4",
+    "accidents": 90,
+    "injured": 107,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2018Q1",
+    "accidents": 29,
+    "injured": 36,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2018Q2",
+    "accidents": 50,
+    "injured": 66,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2018Q3",
+    "accidents": 34,
+    "injured": 38,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2018Q4",
+    "accidents": 53,
+    "injured": 57,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2019Q1",
+    "accidents": 29,
+    "injured": 27,
+    "deaths": 5
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2019Q2",
+    "accidents": 51,
+    "injured": 53,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2019Q3",
+    "accidents": 44,
+    "injured": 46,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2019Q4",
+    "accidents": 47,
+    "injured": 50,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2020Q1",
+    "accidents": 28,
+    "injured": 32,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2020Q2",
+    "accidents": 34,
+    "injured": 36,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2020Q3",
+    "accidents": 48,
+    "injured": 50,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2020Q4",
+    "accidents": 22,
+    "injured": 24,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2021Q1",
+    "accidents": 24,
+    "injured": 29,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2021Q2",
+    "accidents": 34,
+    "injured": 36,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2021Q3",
+    "accidents": 53,
+    "injured": 54,
+    "deaths": 3
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2021Q4",
+    "accidents": 21,
+    "injured": 23,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2022Q1",
+    "accidents": 23,
+    "injured": 24,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2022Q2",
+    "accidents": 29,
+    "injured": 34,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2022Q3",
+    "accidents": 48,
+    "injured": 51,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2022Q4",
+    "accidents": 26,
+    "injured": 29,
+    "deaths": 3
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2023Q1",
+    "accidents": 22,
+    "injured": 24,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2023Q2",
+    "accidents": 39,
+    "injured": 44,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2023Q3",
+    "accidents": 26,
+    "injured": 30,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2023Q4",
+    "accidents": 27,
+    "injured": 31,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2024Q1",
+    "accidents": 15,
+    "injured": 16,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2024Q2",
+    "accidents": 27,
+    "injured": 27,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2024Q3",
+    "accidents": 28,
+    "injured": 32,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2024Q4",
+    "accidents": 27,
+    "injured": 33,
+    "deaths": 1
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2025Q1",
+    "accidents": 14,
+    "injured": 15,
+    "deaths": 0
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2025Q2",
+    "accidents": 27,
+    "injured": 27,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2025Q3",
+    "accidents": 36,
+    "injured": 41,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2025Q4",
+    "accidents": 19,
+    "injured": 17,
+    "deaths": 2
+  },
+  {
+    "city": "Gdynia",
+    "quarter": "2026Q1",
+    "accidents": 13,
+    "injured": 12,
+    "deaths": 1
+  }
+]
