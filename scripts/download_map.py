@@ -21,7 +21,7 @@ for url in URLS:
         print(f"Pobrano {len(data['features'])} obiektów GeoJSON: {output}")
         print(f"Źródło: {url}")
         break
-    except Exception as exc:
+    except (OSError, ValueError) as exc:
         print(f"Nie udało się pobrać z {url}: {exc}")
 else:
     print("Nie pobrano granic. Umieść poprawny plik GeoJSON WGS84 w src/data/wojewodztwa.geojson")
