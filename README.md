@@ -53,7 +53,7 @@ scripts\run_demo.cmd
 
 Otwórz `http://127.0.0.1:8000/`. Zatrzymanie lokalnego serwera: `Ctrl+C` w terminalu.
 
-Jeśli obecny `run_demo.cmd` przygotowuje też dawne kwartalne dane Gdyni, jest to element starszej infrastruktury. Nowy interfejs odczytuje dane wojewódzkie z `src/data/regions-2025.json`.
+Jeżeli `run_demo.cmd` przygotowuje też dawne kwartalne dane Gdyni, jest to element starszej infrastruktury. Nowy interfejs odczytuje dane wojewódzkie z `src/data/regions-2025.json`.
 
 ## Testy
 
@@ -89,6 +89,10 @@ scripts/
 tests/
   test_regions_data.py       # kontrola jakości danych
 ```
+
+## Dziennik prac i plan rozwoju
+
+Szczegółowy opis prac i plan na 16–29 listopada 2026 r. znajduje się w [docs/dziennik-prac-16-29-listopada-2026.md](docs/dziennik-prac-16-29-listopada-2026.md). Prace po 23 listopada są oznaczone jako planowane.
 
 ## Rozwój i współpraca
 

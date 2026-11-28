@@ -1,8 +1,8 @@
 #  Code of Conduct
 
-## Kodeks postępowania społeczności Bezpieczna Gdynia
+## Kodeks postępowania społeczności Bezpieczne Regiony
 
-Projekt **Bezpieczna Gdynia** jest otwartą inicjatywą edukacyjną wykorzystującą publiczne dane dotyczące bezpieczeństwa drogowego.
+Projekt **Bezpieczne Regiony 2.0** jest otwartą inicjatywą edukacyjną wykorzystującą publiczne dane dotyczące bezpieczeństwa drogowego.
 
 Naszym celem jest tworzenie przyjaznego środowiska, w którym każdy może dzielić się wiedzą, zgłaszać problemy i proponować ulepszenia.
 
@@ -98,8 +98,8 @@ Kodeks może być aktualizowany wraz z rozwojem społeczności i projektu.
 
 ---
 
-**Projekt:** Bezpieczna Gdynia  
+**Projekt:** Bezpieczne Regiony 2.0  
 **Opiekun:** Jakub Woźniak  
 **Repozytorium:** https://github.com/vixx3n/bezpieczna-gdynia  
-**Wersja dokumentu:** 1.0  
+**Wersja dokumentu:** 1.1  
 **Data aktualizacji:** 23.11.2026

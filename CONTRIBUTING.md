@@ -1,8 +1,8 @@
-#  Contributing to Bezpieczna Gdynia
+#  Współpraca przy projekcie Bezpieczne Regiony
 
-Dziękuję za zainteresowanie projektem **Bezpieczna Gdynia**!
+Dziękuję za zainteresowanie projektem **Bezpieczne Regiony 2.0**!
 
-Projekt jest inicjatywą open source, której celem jest udostępnianie i wizualizacja danych dotyczących bezpieczeństwa drogowego w Gdyni.
+Projekt jest inicjatywą open source, której celem jest udostępnianie i wizualizacja danych dotyczących bezpieczeństwa drogowego w 16 województwach Polski.
 
 Każda propozycja poprawy kodu, dokumentacji lub funkcjonalności jest mile widziana.
 
@@ -40,8 +40,9 @@ Pomysły na rozwój projektu można zgłaszać poprzez GitHub Issues.
 Przykładowe propozycje:
 
 - Nowe rodzaje wykresów.
-- Porównywanie statystyk z różnych lat.
-- Eksport danych do CSV.
+- Porównywanie regionów na podstawie porównywalnych danych z jednego okresu.
+- Dodanie kolejnych roczników po sprawdzeniu metodologii źródła.
+- Rozszerzenie i testowanie istniejącego eksportu CSV.
 - Rozbudowa obsługi urządzeń mobilnych.
 - Uruchamianie aplikacji za pomocą Dockera.
 - Publikacja demonstracji online.
@@ -83,7 +84,7 @@ Zachowuj istniejącą strukturę katalogów oraz dbaj o czytelność kodu.
 
 ### 5. Uruchom testy
 
-Przed przesłaniem zmian wykonaj:
+Przed przesłaniem zmian wykonaj (w tym test danych regionalnych):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -129,7 +130,7 @@ Przy wprowadzaniu zmian przestrzegaj następujących zasad:
 
 ##  Bezpieczeństwo i prywatność
 
-Projekt wykorzystuje publiczne dane statystyczne.
+Projekt wykorzystuje publiczne dane statystyczne KGP za 2025 rok. Dane na mapie nie wskazują bezpieczeństwa konkretnej ulicy ani trasy. Nie łącz danych regionów o różnych zakresach terytorialnych bez wyraźnego oznaczenia różnic.
 
 Nie należy umieszczać w repozytorium danych osobowych, poufnych informacji ani danych umożliwiających identyfikację uczestników wypadków.
 

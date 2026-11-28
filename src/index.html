@@ -5,17 +5,17 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="Statystyki wypadków drogowych w 16 województwach Polski za 2025 rok na podstawie raportu Policji." name="description"/>
-<title>Bezpieczne Miasta | Statystyki drogowe</title>
-<link href="style.css?v=15" rel="stylesheet"/>
-<script defer="" src="app.js?v=15"></script>
-<script defer="" src="ui-enhancements.js?v=15"></script></head>
+<title>Bezpieczne Regiony  | Centrum analizy BRD</title>
+<link href="style.css?v=future21" rel="stylesheet"/>
+<script defer="" src="app.js?v=16"></script>
+<script defer="" src="ui-enhancements.js?v=16"></script><script defer src="safety.js?v=16"></script><script defer src="report.js?v=17"></script></head>
 <body>
 <main>
 <header class="hero">
 <p class="eyebrow">DANE PUBLICZNE · BEZPIECZEŃSTWO DROGOWE</p>
-<h1>Bezpieczne Regiony <span class="version">2.0</span></h1>
+<h1>Bezpieczne Regiony <span class="version"></span></h1>
 <p>Porównuj dane o wypadkach drogowych w 16 województwach na podstawie raportu Policji za 2025 rok.</p>
-</header><nav aria-label="Widoki dashboardu" class="view-tabs" role="tablist"><button aria-controls="view-overview" aria-selected="true" class="view-tab" data-view="overview" id="tab-overview" role="tab" tabindex="0" type="button">Przegląd</button><button aria-controls="view-map" aria-selected="false" class="view-tab" data-view="map" id="tab-map" role="tab" tabindex="-1" type="button">Mapa Polski</button><button aria-controls="view-ranking" aria-selected="false" class="view-tab" data-view="ranking" id="tab-ranking" role="tab" tabindex="-1" type="button">Ranking</button><button aria-controls="view-compare" aria-selected="false" class="view-tab" data-view="compare" id="tab-compare" role="tab" tabindex="-1" type="button">Porównania</button><button aria-controls="view-insights" aria-selected="false" class="view-tab" data-view="insights" id="tab-insights" role="tab" tabindex="-1" type="button">Wnioski</button><button aria-controls="view-data" aria-selected="false" class="view-tab" data-view="data" id="tab-data" role="tab" tabindex="-1" type="button">Dane i CSV</button></nav><div aria-labelledby="tab-overview" class="view-panel" id="view-overview" role="tabpanel"><section aria-labelledby="filters-title" class="panel"><div class="section-heading"><h2 id="filters-title">Wybierz dane województwa</h2><span class="section-hint">Dane KGP · 2025</span></div>
+</header><nav aria-label="Widoki dashboardu" class="view-tabs" role="tablist"><button aria-controls="view-overview" aria-selected="true" class="view-tab" data-view="overview" id="tab-overview" role="tab" tabindex="0" type="button">Przegląd</button><button aria-controls="view-map" aria-selected="false" class="view-tab" data-view="map" id="tab-map" role="tab" tabindex="-1" type="button">Mapa Polski</button><button aria-controls="view-ranking" aria-selected="false" class="view-tab" data-view="ranking" id="tab-ranking" role="tab" tabindex="-1" type="button">Ranking</button><button aria-controls="view-compare" aria-selected="false" class="view-tab" data-view="compare" id="tab-compare" role="tab" tabindex="-1" type="button">Porównania</button><button aria-controls="view-safety" aria-selected="false" class="view-tab" data-view="safety" id="tab-safety" role="tab" tabindex="-1" type="button">Bezpieczeństwo</button><button aria-controls="view-insights" aria-selected="false" class="view-tab" data-view="insights" id="tab-insights" role="tab" tabindex="-1" type="button">Wnioski</button><button aria-controls="view-report" aria-selected="false" class="view-tab" data-view="report" id="tab-report" role="tab" tabindex="-1" type="button">Raport PDF</button><button aria-controls="view-data" aria-selected="false" class="view-tab" data-view="data" id="tab-data" role="tab" tabindex="-1" type="button">Dane i CSV</button></nav><div aria-labelledby="tab-overview" class="view-panel" id="view-overview" role="tabpanel"><section aria-labelledby="filters-title" class="panel"><div class="section-heading"><h2 id="filters-title">Wybierz dane województwa</h2><span class="section-hint">Dane KGP · 2025</span></div>
 <p class="muted">Wybierz województwo i sposób prezentacji statystyk. Wskaźniki na 100 tys. mieszkańców pomagają porównywać regiony o różnej liczbie ludności.</p>
 <div class="filters filters-two">
 <div class="field"><label for="overview-region">Województwo</label><select disabled="" id="overview-region"><option>Wczytywanie…</option></select></div>
@@ -78,6 +78,19 @@
 <div aria-label="Zestawienie dwóch województw" class="region-compare-chart" id="region-compare-chart"></div>
 <div class="comparison-result" id="region-compare-summary" role="status"></div>
 <p class="muted small">Wskaźniki na 100 tys. mieszkańców pozwalają uwzględnić wielkość populacji. Średnia krajowa obejmuje całą Polskę, w tym obszar KSP, a pozycja „Mazowieckie (bez KSP)” tylko część województwa. Statystyki nie opisują ryzyka na konkretnej trasie.</p>
+</section></div><div aria-labelledby="tab-safety" class="view-panel" hidden id="view-safety" role="tabpanel">
+<section class="panel safety-panel" aria-labelledby="safety-heading">
+<div class="section-heading"><h2 id="safety-heading">Bezpieczeństwo na drodze · Polska 2025</h2><span class="section-hint">Raport KGP · dane ogólnopolskie</span></div>
+<p class="muted">Sprawdź, kiedy rejestrowano najwięcej wypadków oraz jakie były częste przyczyny zdarzeń spowodowanych przez kierujących. Dane opisują zdarzenia z przeszłości.</p>
+<div class="filters filters-two safety-controls">
+<div class="field"><label for="safety-category">Analizuj według</label><select id="safety-category"><option value="months">Miesiące</option><option value="days">Dni tygodnia</option><option value="hours">Godziny</option><option value="causes">Przyczyny z winy kierujących</option></select></div>
+<div class="field"><label for="safety-metric">Wskaźnik</label><select id="safety-metric"><option value="accidents">Wypadki</option><option value="injured">Ranni</option><option value="deaths">Zabici</option></select></div>
+</div>
+<div class="safety-spotlight" id="safety-spotlight" role="status">Wczytywanie analizy…</div>
+<div class="safety-chart" id="safety-chart" role="list" aria-label="Wykres danych bezpieczeństwa ruchu"></div>
+<p class="muted small" id="safety-scope"></p>
+<div class="note-source">Liczby są historycznymi wartościami bezwzględnymi. Nie uwzględniają liczby podróży ani natężenia ruchu, więc same nie określają ryzyka podróży o danej porze. Przyczyny obejmują tylko wybrane kategorie wypadków z winy kierujących, a nie wszystkie wypadki.</div>
+<p class="muted small">Źródło: <a href="https://statystyka.policja.pl/download/20/473186/Wypadkidrogowew2025roku.pdf" rel="noopener noreferrer" target="_blank">KGP, Wypadki drogowe w Polsce w 2025 roku</a>, strony 14–16 oraz 25–26.</p>
 </section></div><div aria-labelledby="tab-insights" class="view-panel" hidden="" id="view-insights" role="tabpanel"><section aria-labelledby="community-title" class="panel">
 <div class="section-heading"><h2 id="community-title">Co te dane mówią mieszkańcom?</h2><span class="section-hint">Wnioski z raportu Policji 2025</span></div>
 <div aria-live="polite" class="insight-grid" id="community-insights"><p class="muted">Wczytywanie danych…</p></div>
@@ -85,6 +98,15 @@
 </section><section aria-labelledby="insights-title" class="panel">
 <h2 id="insights-title">Wnioski z danych</h2>
 <p class="insights" id="insights">Wczytywanie danych…</p>
+</section></div><div aria-labelledby="tab-report" class="view-panel" hidden id="view-report" role="tabpanel">
+<section class="panel" aria-labelledby="report-title">
+<div class="section-heading"><h2 id="report-title">Raport województwa · PDF</h2><span class="section-hint">Dane KGP · 2025</span></div>
+<p class="muted">Wybierz województwo, wygeneruj czytelny raport A4 i zapisz go jako PDF. Zawiera trzy statystyki, wskaźniki na 100 tys. mieszkańców, porównanie z Polską i źródło danych.</p>
+<div class="filters filters-two report-controls">
+<div class="field"><label for="report-region">Województwo</label><select id="report-region" disabled><option>Wczytywanie danych…</option></select></div>
+<div class="field report-action"><label for="report-generate">Gotowy raport</label><button type="button" id="report-generate" disabled>Otwórz raport do PDF</button></div>
+</div><p id="report-status" class="muted" role="status">Wczytywanie danych…</p>
+<div class="note-source">Po otwarciu raportu wybierz „Drukuj”, a następnie „Zapisz jako PDF”. Działa także bez internetu i dodatkowych bibliotek. Jeśli przeglądarka blokuje nowe okna, zezwól na wyskakujące okno dla localhost.</div>
 </section></div><div aria-labelledby="tab-data" class="view-panel" hidden="" id="view-data" role="tabpanel"><section aria-labelledby="table-title" class="panel"><div class="section-heading"><h2 id="table-title">Dane województw za 2025 rok</h2><button disabled="" id="export-button" type="button">Pobierz CSV</button></div><p class="muted">Dane wszystkich 16 jednostek wojewódzkich. Wybierz województwo w zakładce Przegląd, aby zobaczyć jego wyniki.</p>
 <div class="table-scroll"><table><thead><tr><th scope="col">Województwo</th><th scope="col">Wypadki</th><th scope="col">Ranni</th><th scope="col">Zabici</th><th scope="col">Wypadki / 100 tys.</th></tr></thead><tbody id="regions-table"></tbody></table></div><p class="muted small">Mazowieckie bez obszaru KSP. Źródło: raport KGP za 2025 r., strony 8 i 12.</p></section></div>
 <footer>Źródło: <a href="https://statystyka.policja.pl/download/20/473186/Wypadkidrogowew2025roku.pdf" rel="noopener noreferrer" target="_blank">Komenda Główna Policji, raport za 2025 r. (PDF)</a> · Dane historyczne, nie prognozy bezpieczeństwa.</footer>

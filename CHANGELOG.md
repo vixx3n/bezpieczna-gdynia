@@ -28,6 +28,10 @@ Historia rozwoju projektu. Data odnosi się do przygotowania lokalnej wersji, ni
 - Nie potwierdzono jeszcze publicznego wdrożenia wersji 2.0 ani automatycznego wyniku GitHub Actions.
 - Dokumentacja końcowa wersji 1.0 powinna zostać oznaczona jako archiwalna lub zaktualizowana przy publikacji wersji 2.0.
 
+## Dziennik realizacji (16–29 listopada 2026)
+
+Harmonogram wykonanych i planowanych działań znajduje się w [docs/dziennik-prac-16-29-listopada-2026.md](docs/dziennik-prac-16-29-listopada-2026.md). Daty przypisania prac do poszczególnych dni 16–22 są rekonstrukcją etapów, nie potwierdzonym dziennikiem godzinowym.
+
 ## [1.0.0] - wcześniejsza wersja
 
 - Pierwszy dashboard kwartalnych statystyk wypadków drogowych w Gdyni.

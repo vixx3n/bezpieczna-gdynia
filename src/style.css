@@ -226,3 +226,293 @@ a:hover {color:#92e7f0}
 /* Nawigacja po regionach */
 .overview-map-link {margin-top:14px;border:1px solid #7b9ce9;border-radius:10px;padding:11px 16px;color:#f4f7ff;background:#24365b;cursor:pointer;font:inherit;font-weight:650;}
 .overview-map-link:hover,.overview-map-link:focus-visible {background:#364d78;outline:2px solid #75d6f2;outline-offset:2px;}
+
+/* Etap 2.1: panel bezpieczeństwa */
+.safety-controls{margin:20px 0;max-width:760px}
+.safety-spotlight{padding:17px 21px;border:1px solid #416d82;background:linear-gradient(120deg,#152b3e,#112033);border-radius:14px;font-size:1.04rem;line-height:1.6}
+.safety-spotlight strong{color:#92e4ef}
+.safety-chart{display:grid;gap:11px;margin:22px 0}
+.safety-row{display:grid;grid-template-columns:minmax(125px,235px) minmax(100px,1fr) 82px;gap:13px;align-items:center;font-variant-numeric:tabular-nums}
+.safety-label{font-size:.88rem;color:#e1e9fb;line-height:1.3}
+.safety-track{height:18px;background:#263955;border-radius:6px;overflow:hidden}
+.safety-fill{height:100%;min-width:2px;background:linear-gradient(90deg,#35a8b5,#75d1ea);border-radius:6px;transition:width .2s}
+.safety-row.is-highest .safety-fill{background:linear-gradient(90deg,#e1a044,#f4cd69)}
+.safety-row.is-highest .safety-label{font-weight:750}
+.safety-value{text-align:right;color:#f0f4ff;font-weight:700;font-size:.92rem}
+@media(max-width:650px){.safety-row{grid-template-columns:minmax(95px,145px) minmax(50px,1fr) 55px;gap:7px}.safety-label,.safety-value{font-size:.78rem}.safety-spotlight{padding:14px}}
+
+/* Generator raportów PDF */
+.report-controls{margin:20px 0 10px}.report-action button{min-height:46px}.report-action button:focus-visible{outline:3px solid #54d6dc;outline-offset:3px}
+
+
+/* ==========================================================
+   BEZPIECZNE REGIONY 2.1 - FUTURE CONTROL / 2026
+   Warstwa wizualna. Nie zmienia struktury ani logiki aplikacji.
+   ========================================================== */
+:root {
+  color-scheme:dark;
+  --bg:#060b13;
+  --surface:#0d1826;
+  --border:#254354;
+  --text:#f0fbff;
+  --muted:#9db6c6;
+  --accent:#39eddd;
+  --accent2:#64cfff;
+  --glow:rgba(55,235,221,.22);
+  --shadow:0 18px 58px rgba(0,0,0,.31);
+}
+html { scrollbar-color:#2c6677 #09111b; }
+body {
+  background:
+    radial-gradient(ellipse 66% 42% at 12% 0%,rgba(17,171,187,.17),transparent 75%),
+    radial-gradient(ellipse 62% 36% at 95% 9%,rgba(26,100,191,.16),transparent 77%),
+    linear-gradient(155deg,#07111c 0%,#060b13 49%,#091321 100%);
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+body::before {
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(116,205,226,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(116,205,226,.035) 1px,transparent 1px);
+  background-size:52px 52px;
+  -webkit-mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 82%);
+  mask-image:linear-gradient(to bottom,rgba(0,0,0,.8),transparent 82%);
+}
+main {position:relative;z-index:1; /* zachowana szerokość max-width:1080px */ }
+::selection {background:rgba(47,231,222,.3);color:#fff}
+
+/* Hero: efekt terminala klasy enterprise sci-fi */
+header.hero {
+  position:relative;isolation:isolate;
+  margin-bottom:16px;
+  padding:29px 30px 28px;
+  border:1px solid rgba(64,200,217,.24);
+  border-radius:22px;
+  background:linear-gradient(114deg,rgba(12,31,45,.94),rgba(8,19,33,.92) 68%,rgba(13,39,58,.9));
+  box-shadow:0 20px 65px rgba(0,0,0,.23), inset 0 1px rgba(193,246,255,.07);
+  overflow:hidden;
+}
+header.hero::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 92% 9%,rgba(63,234,218,.16),transparent 49%),
+             repeating-linear-gradient(100deg,transparent 0 65px,rgba(140,236,255,.018) 66px 67px);
+}
+header.hero::after {
+  content:"";position:absolute;left:0;top:24px;bottom:24px;width:3px;border-radius:0 3px 3px 0;
+  background:linear-gradient(#69f9e6,#38abd7);
+  box-shadow:0 0 22px rgba(42,237,216,.62);
+}
+.eyebrow {
+  color:#71ebdd;letter-spacing:.19em;font-size:.73rem;
+  text-transform:uppercase;margin-top:0;
+}
+header.hero h1 {
+  letter-spacing:-.055em;
+  font-size:clamp(2.2rem,5.5vw,3.75rem);
+  font-weight:860;
+  background:linear-gradient(100deg,#fff 14%,#d8f7ff 56%,#70e8e9 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+  text-wrap:balance;
+}
+.hero h1 .version {
+  display:inline-flex;vertical-align:middle;
+  border:1px solid rgba(64,241,217,.43);
+  background:rgba(25,112,121,.2);color:#8ffcea;
+  padding:6px 12px;border-radius:999px;font-size:.26em;letter-spacing:.08em;
+  -webkit-text-fill-color:#8ffcea;
+  box-shadow:0 0 25px rgba(39,239,204,.1);
+}
+header.hero p:last-of-type {max-width:770px;color:#afcbd5;line-height:1.7;font-size:.98rem;margin-bottom:0}
+
+/* Nawigacja jak w interfejsie operacyjnym */
+.view-tabs {
+  position:relative;display:flex;align-items:stretch;gap:7px;
+  margin:17px 0 25px;padding:7px;
+  border:1px solid rgba(74,139,161,.38);border-radius:17px;
+  background:linear-gradient(140deg,rgba(12,27,42,.96),rgba(8,18,30,.96));
+  box-shadow:0 12px 35px rgba(0,0,0,.18),inset 0 1px rgba(224,255,255,.06);
+}
+.view-tab {
+  position:relative;min-height:47px;padding:11px 12px;
+  font-size:.83rem;font-weight:760;letter-spacing:.005em;
+  border:1px solid transparent;border-radius:11px;
+  background:transparent;color:#a6c0ce;
+  transition:background .18s,transform .18s,color .18s,border-color .18s,box-shadow .18s;
+}
+.view-tab:hover:not(:disabled) {
+  color:#e7ffff;background:rgba(31,102,124,.25);border-color:rgba(72,180,196,.27);
+  transform:translateY(-1px);
+}
+.view-tab[aria-selected="true"] {
+  color:#021a22;
+  background:linear-gradient(116deg,#48f5d8,#5bc7ee);
+  border-color:#8bfff0;
+  text-shadow:none;box-shadow:0 6px 26px rgba(47,233,213,.21),inset 0 1px rgba(255,255,255,.3);
+}
+.view-tab[aria-selected="true"]::after {
+  content:"";position:absolute;bottom:4px;left:27%;right:27%;height:2px;
+  background:rgba(255,255,255,.66);border-radius:99px;
+}
+
+/* Karty, panele, tekst */
+.panel {
+  position:relative;isolation:isolate;
+  padding:clamp(20px,2.5vw,29px);
+  background:linear-gradient(146deg,rgba(15,32,47,.96),rgba(9,21,34,.98) 75%);
+  border:1px solid rgba(71,132,153,.39);
+  border-radius:19px;
+  box-shadow:0 15px 40px rgba(0,0,0,.23),inset 0 1px rgba(198,246,255,.045);
+  transition:border-color .25s,box-shadow .25s;
+}
+.panel::before {
+  content:"";position:absolute;left:20px;right:20px;top:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(113,255,245,.36),transparent);
+}
+.panel:hover {border-color:rgba(77,202,212,.56);box-shadow:0 17px 49px rgba(0,0,0,.3),0 0 31px rgba(32,192,204,.045)}
+.section-heading h2,h2 {font-weight:790;letter-spacing:-.03em;color:#edfaff}
+.section-hint {
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:#67ded9;text-transform:uppercase;letter-spacing:.07em;font-size:.69rem;
+}
+.muted,label,footer {color:#a6becd}
+.panel > p.muted {line-height:1.68}
+.section-heading {margin-bottom:14px}
+.small {font-size:.84rem}
+
+/* Elementy wyboru */
+.field label {color:#c9e6ec;font-size:.82rem;font-weight:700}
+select,.search-region input, input[type="search"] {
+  height:46px;min-width:0;
+  border:1px solid #3a6373;border-radius:10px;
+  background:linear-gradient(180deg,#0b1c2b,#091623);
+  color:#f1fbff;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.13);
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+select:hover:not(:disabled),.search-region input:hover {border-color:#60b8ca}
+select:focus-visible,.search-region input:focus-visible {
+  outline:2px solid #45eed9;outline-offset:2px;
+  border-color:#57eedc;box-shadow:0 0 0 5px rgba(61,240,216,.1);
+}
+select:disabled {opacity:.6}
+button:not(.view-tab):not(.map-shape) {
+  border:1px solid rgba(71,251,223,.4);
+  border-radius:10px;
+  background:linear-gradient(125deg,#49e7d1,#52b8ed);
+  color:#04232c;font-weight:790;
+  box-shadow:0 5px 23px rgba(33,212,209,.13);
+}
+button:not(.view-tab):disabled {filter:saturate(.4);box-shadow:none}
+button:not(.view-tab):hover:not(:disabled) {filter:brightness(1.09);box-shadow:0 7px 26px rgba(31,211,206,.24)}
+.overview-map-link {background:linear-gradient(120deg,#134350,#125068)!important;color:#bffff2!important;border-color:#368b97!important}
+:focus-visible {outline:2px solid #75ffe8;outline-offset:3px}
+
+/* Statystyki */
+.cards {gap:16px}
+.card {
+  position:relative;min-height:157px;padding:23px 24px;
+  background:radial-gradient(ellipse at 100% 0%,rgba(41,159,166,.12),transparent 62%),linear-gradient(156deg,#142d41,#0c1a2a);
+  border:1px solid rgba(63,134,159,.42);border-radius:16px;
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 15px 34px rgba(0,0,0,.19);
+  transition:transform .22s,border-color .22s,box-shadow .22s;
+}
+.card::before {height:3px;left:19px;right:19px;top:0;border-radius:0 0 7px 7px;background:linear-gradient(90deg,#41f5d2,#57bffc)}
+.card:nth-child(2)::before {background:linear-gradient(90deg,#50c3ff,#55e7ea)}
+.card:nth-child(3)::before {background:linear-gradient(90deg,#f8b45f,#f17b6f)}
+.card::after {content:"";position:absolute;width:70px;height:70px;right:-24px;top:-24px;border:1px solid rgba(146,255,243,.09);border-radius:50%;pointer-events:none}
+.card:hover {transform:translateY(-3px);border-color:rgba(80,229,219,.7);box-shadow:0 14px 37px rgba(0,0,0,.23),0 0 26px rgba(31,230,209,.08)}
+.card h3 {color:#a1c5cf;letter-spacing:.07em;text-transform:uppercase;font-size:.77rem}
+.card p {font-size:clamp(2.2rem,4.7vw,3.4rem);letter-spacing:-.055em;color:#f4ffff;text-shadow:0 0 32px rgba(71,238,220,.075)}
+
+/* Wykresy */
+.region-track,.region-compare-track,.safety-track,.bar-track {
+  background:#102638;border:1px solid rgba(78,143,163,.24);
+  border-radius:8px;overflow:hidden;
+}
+.region-fill,.region-compare-fill,.safety-fill,.bar-fill {
+  background:linear-gradient(90deg,#149faf 0%,#3bdecf 52%,#78f5e4 100%);
+  box-shadow:0 0 20px rgba(36,234,215,.12);border-radius:8px;
+}
+.region-row,.region-compare-row,.safety-row {transition:filter .18s}
+.region-row:hover,.region-compare-row:hover,.safety-row:hover {filter:brightness(1.13)}
+.region-row:hover .region-name {color:#66f7e4}
+.region-value,.region-compare-value,.safety-value {color:#e9fcff;font-weight:800}
+.region-compare-row.is-average .region-compare-fill,
+.safety-row.is-highest .safety-fill {background:linear-gradient(90deg,#d38139,#ffc375)}
+.safety-row.is-highest .safety-label {color:#ffcf91}
+.comparison-result,.safety-spotlight {
+  background:linear-gradient(140deg,rgba(8,41,51,.79),rgba(9,25,40,.93));
+  border:1px solid rgba(55,147,155,.46);border-radius:12px;color:#e6f9fb;
+  box-shadow:inset 3px 0 rgba(59,233,217,.5);
+}
+.comparison-result strong,.safety-spotlight strong {color:#8ffff0}
+
+/* Mapa GIS */
+.region-map {
+  background:radial-gradient(ellipse at 49% 43%,rgba(32,100,123,.31),rgba(6,19,30,.97) 72%);
+  border:1px solid rgba(66,147,171,.47);border-radius:19px;
+  box-shadow:inset 0 0 35px rgba(15,86,105,.18),0 12px 40px rgba(0,0,0,.22);
+}
+.region-map svg {filter:drop-shadow(0 16px 22px rgba(0,0,0,.43))}
+.map-shape {stroke:#a7d2dd;stroke-width:1.35px;transition:filter .15s,stroke-width .15s}
+.map-shape:hover,.map-shape:focus-visible {stroke:#ecfffe;stroke-width:2.5px;filter:brightness(1.23) drop-shadow(0 0 5px rgba(66,243,223,.6))}
+.map-shape.is-selected {stroke:#66ffe6;stroke-width:3.8px;filter:brightness(1.16) drop-shadow(0 0 7px rgba(67,241,213,.83))}
+.legend-grad {background:linear-gradient(90deg,#1a365b,#2476a2,#39b9bc,#7bf6de);height:11px}
+.map-details {
+  background:linear-gradient(165deg,#102b3c,#091725 86%);
+  border:1px solid #326b7c;border-radius:16px;
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 10px 34px rgba(0,0,0,.15);
+}
+.map-details h3 {color:#ecffff}
+.map-details .map-number {background:#143547;border:1px solid rgba(91,211,216,.18)}
+.map-details .map-number strong {color:#7afbec}
+
+/* Kafelki edukacyjne, tabela, export */
+.insight-card {
+  background:linear-gradient(150deg,#122b3c,#0b1c2b);
+  border:1px solid #2d596b;border-radius:14px;
+  box-shadow:inset 0 1px rgba(231,255,255,.04);
+  transition:transform .2s,border-color .2s;
+}
+.insight-card:hover {transform:translateY(-2px);border-color:#4aa1ab}
+.insight-kpi {color:#69ebda}
+.note-source {border-left-color:#5ce5d6;background:rgba(23,65,74,.17);padding:10px 13px;border-radius:0 7px 7px 0}
+.table-scroll {border:1px solid #30596d;border-radius:13px}
+thead th {background:#173446;color:#c9e7ed}
+th,td {border-bottom-color:#274559}
+tbody tr:nth-child(even) {background:rgba(52,148,161,.07)}
+tbody tr:hover {background:rgba(46,185,187,.15)}
+.table-pagination-controls button {background:#193c4b!important;color:#d2fff7!important;border-color:#386f7d!important}
+footer {border-top-color:#1d4554}
+a {color:#74eadc;text-underline-offset:3px}
+a:hover {color:#b7fff6}
+
+/* Drobne efekty, dostępność i mniejsze ekrany */
+@keyframes futureReveal {from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.view-panel:not([hidden]) {animation:futureReveal .26s ease-out both}
+@media (max-width:900px) {
+  .view-tabs {flex-wrap:wrap}
+  .region-map-panel {grid-template-columns:1fr}
+}
+@media (max-width:650px) {
+  header.hero {padding:22px 18px 24px;border-radius:16px}
+  .view-tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:6px;gap:6px}
+  .view-tab {min-height:44px;white-space:normal;font-size:.8rem;padding:10px 6px}
+  .panel {padding:18px 16px;border-radius:15px}
+  .cards {grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .card {padding:16px 10px;min-height:115px}
+  .card h3 {font-size:.68rem;letter-spacing:.03em}
+  .card p {font-size:clamp(1.4rem,6vw,2rem)}
+  .filters,.filters-two {grid-template-columns:1fr;max-width:none}
+  .region-map {min-height:245px}
+  .map-details {padding:17px}
+  .region-row {grid-template-columns:minmax(100px,140px) minmax(0,1fr) 55px}
+  .region-compare-row {grid-template-columns:minmax(0,1fr) 75px}
+  .safety-row {grid-template-columns:minmax(90px,135px) minmax(0,1fr) 55px}
+}
+@media (max-width:365px) {.cards{grid-template-columns:1fr}.card{min-height:93px;padding:16px}.card p{font-size:2rem}}
+@media (prefers-reduced-motion:reduce) {
+  .view-panel:not([hidden]){animation:none}
+  .view-tab,.panel,.card,.insight-card,.region-row,.region-compare-row,.safety-row,.map-shape {transition:none}
+}
